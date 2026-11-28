@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sticker-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 8 --timeout 120 -b 0.0.0.0:$PORT bot:app
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false          # Render asks for it once in the dashboard, never in the repo
+      - key: PACK_AUTHOR
+        value: Sticker Bot
+      - key: PYTHON_VERSION
+        value: 3.12.6
